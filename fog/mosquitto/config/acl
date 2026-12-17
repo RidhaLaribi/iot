@@ -1,0 +1,8 @@
+# Contrôle d'accès (écrit, pas encore activé) : chaque acteur n'écrit que dans son sous-arbre.
+user edge
+topic write m2i2a/equipe24/edge/#
+topic read  m2i2a/equipe24/fog/#
+
+user fog
+topic read  m2i2a/equipe24/edge/#
+topic write m2i2a/equipe24/fog/#

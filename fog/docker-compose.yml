@@ -1,0 +1,25 @@
+# Fog (PC / VM) : broker + service d'inférence ; Cloud : conteneur séparé sur le même PC.
+# Lancer : docker compose up --build
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports: ["1883:1883"]
+    volumes: ["./mosquitto/config:/mosquitto/config"]
+  inference:
+    build: ./inference
+    restart: on-failure           # redémarre si le broker est injoignable au démarrage (DNS instable)
+    depends_on: [mosquitto]
+    environment:
+      MQTT_HOST: broker.emqx.io     # même broker public que le Wokwi (option A) ; en local pur : mosquitto
+      TEAM: equipe24
+      CLOUD_URL: http://cloud:8000
+      WARMUP_CSV: /app/warmup_24h.csv   # 24 h de mesures rejouées (jeu AGC) pour que la prévision démarre tout de suite
+  cloud:
+    build: ../cloud
+    restart: on-failure
+    ports: ["8000:8000"]
+    volumes: ["cloud-data:/app/data"]
+    environment:
+      DB_PATH: /app/data/cloud.db
+volumes:
+  cloud-data:
