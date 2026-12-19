@@ -1,16 +1,32 @@
-# Fog (PC / VM) : broker + service d'inférence ; Cloud : conteneur séparé sur le même PC.
+# Fog (PC / VM) : broker Mosquitto sécurisé + service d'inférence ; Cloud : conteneur séparé sur le même PC.
+# Avant le premier lancement : copier .env.example en .env et choisir les mots de passe.
 # Lancer : docker compose up --build
 services:
   mosquitto:
     image: eclipse-mosquitto:2
+    restart: on-failure
     ports: ["1883:1883"]
-    volumes: ["./mosquitto/config:/mosquitto/config"]
+    volumes: ["./mosquitto/config:/mosquitto/config:ro"]
+    environment:
+      EDGE_PASS: ${MQTT_EDGE_PASSWORD:?Créer fog/.env à partir de .env.example}
+      FOG_PASS: ${MQTT_FOG_PASSWORD:?Créer fog/.env à partir de .env.example}
+    # Crée le fichier de mots de passe (chiffrés) et copie l'ACL dans le conteneur avec des droits restreints
+    # (Mosquitto refuse les fichiers lisibles par tous), puis lance le broker.
+    command: >
+      sh -c 'mosquitto_passwd -c -b /mosquitto/data/passwd edge24 "$$EDGE_PASS" &&
+             mosquitto_passwd -b /mosquitto/data/passwd fog24 "$$FOG_PASS" &&
+             cp /mosquitto/config/acl /mosquitto/data/acl &&
+             chown mosquitto:mosquitto /mosquitto/data/passwd /mosquitto/data/acl &&
+             chmod 0700 /mosquitto/data/passwd /mosquitto/data/acl &&
+             exec mosquitto -c /mosquitto/config/mosquitto.conf'
   inference:
     build: ./inference
     restart: on-failure           # redémarre si le broker est injoignable au démarrage (DNS instable)
-    depends_on: [mosquitto]
+    depends_on: [mosquitto, cloud]
     environment:
-      MQTT_HOST: broker.emqx.io     # même broker public que le Wokwi (option A) ; en local pur : mosquitto
+      MQTT_HOST: ${MQTT_HOST:-broker.emqx.io}   # broker.emqx.io avec Wokwi (option A) ; mosquitto en mode sécurisé
+      MQTT_USER: ${MQTT_USER:-}
+      MQTT_PASS: ${MQTT_PASS:-}
       TEAM: equipe24
       CLOUD_URL: http://cloud:8000
       WARMUP_CSV: /app/warmup_24h.csv   # 24 h de mesures rejouées (jeu AGC) pour que la prévision démarre tout de suite
