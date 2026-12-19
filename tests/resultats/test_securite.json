@@ -1,0 +1,86 @@
+[
+ {
+  "test": "Connexion anonyme",
+  "attendu": "refusée",
+  "observe": "refusée",
+  "resultat": "OK",
+  "detail": "Not authorized"
+ },
+ {
+  "test": "Mot de passe incorrect (edge24)",
+  "attendu": "refusée",
+  "observe": "refusée",
+  "resultat": "OK",
+  "detail": "Not authorized"
+ },
+ {
+  "test": "Utilisateur inconnu",
+  "attendu": "refusée",
+  "observe": "refusée",
+  "resultat": "OK",
+  "detail": "Not authorized"
+ },
+ {
+  "test": "edge24, bon mot de passe",
+  "attendu": "acceptée",
+  "observe": "acceptée",
+  "resultat": "OK",
+  "detail": "Success"
+ },
+ {
+  "test": "fog24, bon mot de passe",
+  "attendu": "acceptée",
+  "observe": "acceptée",
+  "resultat": "OK",
+  "detail": "Success"
+ },
+ {
+  "test": "edge24 publie une mesure (reçue par fog24)",
+  "attendu": "autorisé",
+  "observe": "autorisé",
+  "resultat": "OK",
+  "detail": "PUBACK=Success"
+ },
+ {
+  "test": "fog24 publie une prévision (reçue par edge24)",
+  "attendu": "autorisé",
+  "observe": "autorisé",
+  "resultat": "OK",
+  "detail": "PUBACK=Success"
+ },
+ {
+  "test": "edge24 publie une fausse prévision",
+  "attendu": "bloqué",
+  "observe": "bloqué",
+  "resultat": "OK",
+  "detail": "PUBACK=Not authorized"
+ },
+ {
+  "test": "fog24 publie une fausse mesure",
+  "attendu": "bloqué",
+  "observe": "bloqué",
+  "resultat": "OK",
+  "detail": "PUBACK=Not authorized"
+ },
+ {
+  "test": "edge24 écrit chez une autre équipe",
+  "attendu": "bloqué",
+  "observe": "bloqué",
+  "resultat": "OK",
+  "detail": "PUBACK=Not authorized"
+ },
+ {
+  "test": "edge24 tente de lire les mesures (espionnage)",
+  "attendu": "bloqué",
+  "observe": "bloqué",
+  "resultat": "OK",
+  "detail": "message non remis à l'abonné"
+ },
+ {
+  "test": "edge24 s'abonne à tous les topics de l'équipe",
+  "attendu": "bloqué",
+  "observe": "bloqué",
+  "resultat": "OK",
+  "detail": "aucun message remis"
+ }
+]

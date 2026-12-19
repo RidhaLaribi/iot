@@ -1,0 +1,160 @@
+1797551589: Warning: Mosquitto should not be run as root/administrator.
+1797551589: mosquitto version 2.0.18 starting
+1797551589: Config loaded from mosq.conf.
+1797551589: Opening ipv4 listen socket on port 1883.
+1797551589: Opening ipv6 listen socket on port 1883.
+1797551589: Warning: Address family not supported by protocol
+1797551589: mosquitto version 2.0.18 running
+1797551590: New connection from 127.0.0.1:52837 on port 1883.
+1797551590: Client test-a9eb94a5 disconnected, not authorised.
+1797551590: New connection from 127.0.0.1:50071 on port 1883.
+1797551590: Client test-34f19ba8 disconnected, not authorised.
+1797551591: New connection from 127.0.0.1:40015 on port 1883.
+1797551591: Client test-f4c4d408 disconnected, not authorised.
+1797551592: New connection from 127.0.0.1:48793 on port 1883.
+1797551592: New client connected from 127.0.0.1:48793 as test-b4e16786 (p2, c1, k10, u'edge24').
+1797551593: Client test-b4e16786 disconnected.
+1797551593: New connection from 127.0.0.1:56017 on port 1883.
+1797551593: New client connected from 127.0.0.1:56017 as test-89f7d9da (p2, c1, k10, u'fog24').
+1797551594: Client test-89f7d9da disconnected.
+1797551594: New connection from 127.0.0.1:56483 on port 1883.
+1797551594: New client connected from 127.0.0.1:56483 as test-96710259 (p2, c1, k10, u'fog24').
+1797551595: New connection from 127.0.0.1:58261 on port 1883.
+1797551595: New client connected from 127.0.0.1:58261 as test-1d69f294 (p2, c1, k10, u'edge24').
+1797551596: Client test-96710259 disconnected.
+1797551597: Client test-1d69f294 disconnected.
+1797551597: New connection from 127.0.0.1:59153 on port 1883.
+1797551597: New client connected from 127.0.0.1:59153 as test-ecc1b444 (p2, c1, k10, u'edge24').
+1797551597: New connection from 127.0.0.1:40431 on port 1883.
+1797551597: New client connected from 127.0.0.1:40431 as test-d42a915f (p2, c1, k10, u'fog24').
+1797551598: Client test-ecc1b444 disconnected.
+1797551599: Client test-d42a915f disconnected.
+1797551599: New connection from 127.0.0.1:36439 on port 1883.
+1797551599: New client connected from 127.0.0.1:36439 as test-42bd7dec (p2, c1, k10, u'fog24').
+1797551600: New connection from 127.0.0.1:52043 on port 1883.
+1797551600: New client connected from 127.0.0.1:52043 as test-3d69bf9e (p2, c1, k10, u'edge24').
+1797551602: Client test-42bd7dec disconnected.
+1797551602: Client test-3d69bf9e disconnected.
+1797551602: New connection from 127.0.0.1:60027 on port 1883.
+1797551602: New client connected from 127.0.0.1:60027 as test-f808917d (p2, c1, k10, u'edge24').
+1797551603: New connection from 127.0.0.1:46829 on port 1883.
+1797551603: New client connected from 127.0.0.1:46829 as test-d10f4f7e (p2, c1, k10, u'fog24').
+1797551604: Client test-f808917d disconnected.
+1797551605: Client test-d10f4f7e disconnected.
+1797551605: New connection from 127.0.0.1:57927 on port 1883.
+1797551605: New client connected from 127.0.0.1:57927 as test-c0bebaa3 (p2, c1, k10, u'fog24').
+1797551605: New connection from 127.0.0.1:44565 on port 1883.
+1797551605: New client connected from 127.0.0.1:44565 as test-50d36b4f (p2, c1, k10, u'fog24').
+1797551607: Client test-c0bebaa3 disconnected.
+1797551607: Client test-50d36b4f disconnected.
+1797551607: New connection from 127.0.0.1:41181 on port 1883.
+1797551607: New client connected from 127.0.0.1:41181 as test-5a4ab8f3 (p2, c1, k10, u'fog24').
+1797551608: New connection from 127.0.0.1:58733 on port 1883.
+1797551608: New client connected from 127.0.0.1:58733 as test-9b36f101 (p2, c1, k10, u'edge24').
+1797551609: Client test-5a4ab8f3 disconnected.
+1797551610: Client test-9b36f101 disconnected.
+1797551632: New connection from 127.0.0.1:47905 on port 1883.
+1797551632: Client test-93f8d105 disconnected, not authorised.
+1797551633: New connection from 127.0.0.1:56509 on port 1883.
+1797551633: Client test-3c8acf9f disconnected, not authorised.
+1797551634: New connection from 127.0.0.1:57977 on port 1883.
+1797551634: Client test-8afdf94b disconnected, not authorised.
+1797551635: New connection from 127.0.0.1:51291 on port 1883.
+1797551635: New client connected from 127.0.0.1:51291 as test-851f634c (p5, c1, k10, u'edge24').
+1797551636: Client test-851f634c disconnected.
+1797551636: New connection from 127.0.0.1:52071 on port 1883.
+1797551636: New client connected from 127.0.0.1:52071 as test-1590e512 (p5, c1, k10, u'fog24').
+1797551637: Client test-1590e512 disconnected.
+1797551637: New connection from 127.0.0.1:46187 on port 1883.
+1797551637: New client connected from 127.0.0.1:46187 as test-e011ba0a (p5, c1, k10, u'fog24').
+1797551638: New connection from 127.0.0.1:50259 on port 1883.
+1797551638: New client connected from 127.0.0.1:50259 as test-17f78697 (p5, c1, k10, u'edge24').
+1797551639: Client test-e011ba0a disconnected.
+1797551640: Client test-17f78697 disconnected.
+1797551640: New connection from 127.0.0.1:32879 on port 1883.
+1797551640: New client connected from 127.0.0.1:32879 as test-66bd7aee (p5, c1, k10, u'edge24').
+1797551640: New connection from 127.0.0.1:60353 on port 1883.
+1797551640: New client connected from 127.0.0.1:60353 as test-a92bb445 (p5, c1, k10, u'fog24').
+1797551641: Client test-66bd7aee disconnected.
+1797551642: Client test-a92bb445 disconnected.
+1797551642: New connection from 127.0.0.1:38681 on port 1883.
+1797551642: New client connected from 127.0.0.1:38681 as test-7afffe91 (p5, c1, k10, u'edge24').
+1797551643: New connection from 127.0.0.1:34641 on port 1883.
+1797551643: New client connected from 127.0.0.1:34641 as test-8f02a25b (p5, c1, k10, u'edge24').
+1797551644: Client test-7afffe91 disconnected.
+1797551645: Client test-8f02a25b disconnected.
+1797551645: New connection from 127.0.0.1:60951 on port 1883.
+1797551645: New client connected from 127.0.0.1:60951 as test-bef919a2 (p5, c1, k10, u'fog24').
+1797551646: New connection from 127.0.0.1:50171 on port 1883.
+1797551646: New client connected from 127.0.0.1:50171 as test-54e61be3 (p5, c1, k10, u'fog24').
+1797551647: Client test-bef919a2 disconnected.
+1797551648: Client test-54e61be3 disconnected.
+1797551648: New connection from 127.0.0.1:39351 on port 1883.
+1797551648: New client connected from 127.0.0.1:39351 as test-4b7a6807 (p5, c1, k10, u'edge24').
+1797551649: Client test-4b7a6807 disconnected.
+1797551649: New connection from 127.0.0.1:55481 on port 1883.
+1797551649: New client connected from 127.0.0.1:55481 as test-2344e5b7 (p5, c1, k10, u'edge24').
+1797551650: Client test-2344e5b7 disconnected.
+1797551650: New connection from 127.0.0.1:37699 on port 1883.
+1797551650: New client connected from 127.0.0.1:37699 as test-2e2f4fc2 (p5, c1, k10, u'edge24').
+1797551651: Client test-2e2f4fc2 disconnected.
+1797551658: New connection from 127.0.0.1:33901 on port 1883.
+1797551658: Client test-7b22bfeb disconnected, not authorised.
+1797551658: New connection from 127.0.0.1:33815 on port 1883.
+1797551658: Client test-169e4fca disconnected, not authorised.
+1797551659: New connection from 127.0.0.1:48641 on port 1883.
+1797551659: Client test-91607fee disconnected, not authorised.
+1797551659: New connection from 127.0.0.1:57497 on port 1883.
+1797551659: New client connected from 127.0.0.1:57497 as test-97b3b6e4 (p5, c1, k10, u'edge24').
+1797551660: Client test-97b3b6e4 disconnected.
+1797551660: New connection from 127.0.0.1:49635 on port 1883.
+1797551660: New client connected from 127.0.0.1:49635 as test-5e9748e7 (p5, c1, k10, u'fog24').
+1797551661: Client test-5e9748e7 disconnected.
+1797551661: New connection from 127.0.0.1:35777 on port 1883.
+1797551661: New client connected from 127.0.0.1:35777 as test-0be801af (p5, c1, k10, u'fog24').
+1797551662: New connection from 127.0.0.1:43487 on port 1883.
+1797551662: New client connected from 127.0.0.1:43487 as test-c0cc1bb5 (p5, c1, k10, u'edge24').
+1797551663: Client test-0be801af disconnected.
+1797551664: Client test-c0cc1bb5 disconnected.
+1797551664: New connection from 127.0.0.1:45711 on port 1883.
+1797551664: New client connected from 127.0.0.1:45711 as test-b6a6f83e (p5, c1, k10, u'edge24').
+1797551665: New connection from 127.0.0.1:49803 on port 1883.
+1797551665: New client connected from 127.0.0.1:49803 as test-6b03a8de (p5, c1, k10, u'fog24').
+1797551666: Client test-b6a6f83e disconnected.
+1797551667: Client test-6b03a8de disconnected.
+1797551667: New connection from 127.0.0.1:39505 on port 1883.
+1797551667: New client connected from 127.0.0.1:39505 as test-2ca54f9a (p5, c1, k10, u'edge24').
+1797551667: New connection from 127.0.0.1:37171 on port 1883.
+1797551667: New client connected from 127.0.0.1:37171 as test-e5c8b372 (p5, c1, k10, u'edge24').
+1797551669: Client test-2ca54f9a disconnected.
+1797551669: Client test-e5c8b372 disconnected.
+1797551669: New connection from 127.0.0.1:56061 on port 1883.
+1797551669: New client connected from 127.0.0.1:56061 as test-f1a45bfb (p5, c1, k10, u'fog24').
+1797551670: New connection from 127.0.0.1:34981 on port 1883.
+1797551670: New client connected from 127.0.0.1:34981 as test-3c273bc9 (p5, c1, k10, u'fog24').
+1797551671: Client test-f1a45bfb disconnected.
+1797551672: Client test-3c273bc9 disconnected.
+1797551672: New connection from 127.0.0.1:54007 on port 1883.
+1797551672: New client connected from 127.0.0.1:54007 as test-b00e684e (p5, c1, k10, u'edge24').
+1797551673: Client test-b00e684e disconnected.
+1797551673: New connection from 127.0.0.1:42547 on port 1883.
+1797551673: New client connected from 127.0.0.1:42547 as test-55df0e53 (p5, c1, k10, u'edge24').
+1797551673: New connection from 127.0.0.1:48223 on port 1883.
+1797551673: New client connected from 127.0.0.1:48223 as test-e0cee91f (p5, c1, k10, u'edge24').
+1797551675: Client test-55df0e53 disconnected.
+1797551675: Client test-e0cee91f disconnected.
+1797551675: New connection from 127.0.0.1:51513 on port 1883.
+1797551675: New client connected from 127.0.0.1:51513 as test-57ad427d (p5, c1, k10, u'edge24').
+1797551676: New connection from 127.0.0.1:35119 on port 1883.
+1797551676: New client connected from 127.0.0.1:35119 as test-34a993ca (p5, c1, k10, u'edge24').
+1797551677: Client test-34a993ca disconnected.
+1797551678: Client test-57ad427d disconnected.
+1797551691: New connection from 127.0.0.1:36249 on port 1883.
+1797551691: New client connected from 127.0.0.1:36249 as fog-equipe24 (p2, c1, k30, u'fog24').
+1797551702: New connection from 127.0.0.1:55145 on port 1883.
+1797551702: New client connected from 127.0.0.1:55145 as node-emule (p2, c1, k60, u'edge24').
+1797551755: Client node-emule closed its connection.
+1797551760: New connection from 127.0.0.1:33165 on port 1883.
+1797551760: New client connected from 127.0.0.1:33165 as node-emule (p2, c1, k60, u'edge24').
+1797551787: Client node-emule closed its connection.
+1797551809: Client fog-equipe24 closed its connection.
