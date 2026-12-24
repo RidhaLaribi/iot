@@ -1,0 +1,35 @@
+{
+ "taille_octets": {
+  "float": 48900,
+  "quantifie": 27000
+ },
+ "echelles_feuilles": {
+  "tmax": 180.14183757494766,
+  "rhmax": 67.55319101817742
+ },
+ "n_controle": 5000,
+ "float": {
+  "temps_us_par_prevision_pc": 12.61,
+  "ecart_vs_lightgbm_T": {
+   "moyen": 2.064527737625928e-07,
+   "max": 3.0064914264826825e-06
+  },
+  "ecart_vs_lightgbm_RH": {
+   "moyen": 6.224315930958096e-07,
+   "max": 1.074981071980119e-05
+  },
+  "decisions_27C_identiques": 1.0
+ },
+ "q": {
+  "temps_us_par_prevision_pc": 8.105,
+  "ecart_vs_lightgbm_T": {
+   "moyen": 0.023456349787453076,
+   "max": 0.08271249445131762
+  },
+  "ecart_vs_lightgbm_RH": {
+   "moyen": 0.04631685232050843,
+   "max": 0.17371474635226014
+  },
+  "decisions_27C_identiques": 0.999
+ }
+}

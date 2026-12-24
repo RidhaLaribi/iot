@@ -77,10 +77,10 @@
   "detail": "message non remis à l'abonné"
  },
  {
-  "test": "edge24 s'abonne à tous les topics de l'équipe",
+  "test": "edge24 s'abonne à tous les topics de l'équipe (lecture des mesures)",
   "attendu": "bloqué",
   "observe": "bloqué",
   "resultat": "OK",
-  "detail": "aucun message remis"
+  "detail": "message du test non remis"
  }
 ]

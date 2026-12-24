@@ -1,4 +1,4 @@
-# Greenhouse AI Health Advisor – prototype du Jalon 2 (Équipe 24, team z)
+# Greenhouse AI Health Advisor – prototype du Jalon 3 (Équipe 24, team z)
 
 Un ESP32 simulé sous Wokwi mesure la température, l'humidité, la lumière et l'humidité du sol d'une serre de tomates.
 Il envoie ses mesures par MQTT au Fog (un PC avec Docker). Le Fog prévoit, avec un modèle LightGBM, la température
@@ -17,11 +17,11 @@ Projet Wokwi : https://wokwi.com/projects/482502042472956929
 
 | Dossier | Contenu |
 |---|---|
-| `edge/` | Projet Wokwi : `sketch.ino` (firmware ESP32, 4 tâches FreeRTOS), `config.h`, `diagram.json` (circuit), `libraries.txt` |
-| `fog/` | `docker-compose.yml` (lance tout), `inference/` (service de prévision Python + modèles LightGBM), `mosquitto/config/` (broker local et fichier de contrôle d'accès) |
-| `cloud/` | API REST FastAPI (`app.py`) et versions du modèle (`models/`) |
+| `edge/` | Projet Wokwi : `sketch.ino` (firmware ESP32, 4 tâches FreeRTOS), `config.h`, `diagram.json` (circuit), `libraries.txt` ; `greenhouse_model_q.h` (modèle quantifié exporté en C pour l'Edge) |
+| `fog/` | `docker-compose.yml` (lance tout), `inference/` (service de prévision Python + modèles LightGBM), `mosquitto/config/` (broker local et fichier de contrôle d'accès), `grafana/provisioning/` (source SQLite et tableau de bord) |
+| `cloud/` | API REST FastAPI (`app.py`), versions du modèle (`models/`) et entraînement (`training/` : jeu de données, modèles, validation, quantification) |
 | `tools/` | `node_emulator.py` : nœud ESP32 émulé en Python, pour tester sans Wokwi |
-| `tests/` | Configuration d'un broker Python utilisé pour les tests du nœud émulé |
+| `tests/` | `test_securite.py` (tests du broker sécurisé) et résultats des essais (`resultats/`) |
 
 ---
 
@@ -32,6 +32,13 @@ Projet Wokwi : https://wokwi.com/projects/482502042472956929
 - Un navigateur, pour Wokwi (un compte Wokwi n'est pas nécessaire pour lancer le projet partagé).
 
 Le premier lancement télécharge environ 300 Mo (images Python et bibliothèques) ; les suivants prennent quelques secondes.
+
+---
+
+**Mots de passe (obligatoire, une seule fois)** : dans le dossier `fog/`, copier `.env.example` en `.env`,
+puis remplacer `MQTT_EDGE_PASSWORD`, `MQTT_FOG_PASSWORD` et `GRAFANA_ADMIN_PASSWORD` par vos mots de passe. Sans ce fichier,
+`docker compose` s'arrête avec le message indiquant de le créer à partir de `.env.example`.
+Le fichier `.env` ne doit jamais être publié ni collé dans le projet Wokwi.
 
 ---
 
@@ -53,7 +60,11 @@ Vérification : ouvrir http://localhost:8000/api/modele/latest dans le navigateu
 avec `"version": "local-1"` et deux sommes de contrôle `sha256`.
 
 Le service d'inférence se connecte au broker public `broker.emqx.io` (réglage `MQTT_HOST` dans `docker-compose.yml`),
-le même que celui de l'ESP32 sous Wokwi. Le conteneur `mosquitto` démarre aussi ; il sert au test sans Wokwi (section 6).
+le même que celui de l'ESP32 sous Wokwi. Le conteneur `mosquitto` démarre aussi : c'est le broker sécurisé du Fog
+(mots de passe et contrôle d'accès), utilisé en mode sécurisé (section 6).
+
+Au démarrage, le Fog télécharge la dernière version du modèle publiée par le Cloud : le journal affiche
+`modèle mis à jour : cloud-2026-12-18`.
 
 ---
 
@@ -92,6 +103,31 @@ On voit alterner `m2i2a/equipe24/edge/serre1/mesures` (la mesure de l'ESP32) et
 
 ---
 
+## Tableau de bord
+
+Le service `grafana` (provisionné automatiquement depuis `fog/grafana/provisioning/`) affiche en temps réel les mesures et prévisions stockées dans la base SQLite du Cloud (`/data/cloud.db`, montée en lecture seule) :
+
+- **URL** : http://localhost:3000 (le tableau de bord « Serre 1 – Greenhouse AI Health Advisor » s'ouvre directement en page d'accueil, sur la dernière heure, rafraîchi toutes les 10 s).
+- **Connexion** : identifiant `admin`, mot de passe pris dans `fog/.env` (`GRAFANA_ADMIN_PASSWORD`).
+
+**Rôle des panneaux :**
+
+- **Ligne 1 (état instantané)** :
+  - *État actuel* : diagnostic global (`BON` vert, `MOYEN` orange, `MAUVAIS` rouge).
+  - *T*, *HR*, *Lumière*, *Sol* : dernières valeurs mesurées dans la serre (température °C, humidité relative %, éclairement lux, humidité du sol %).
+  - *T max 2h prévue* et *HR max 2h* : maxima prévus par le Fog sur les 2 prochaines heures.
+  - *Fog (âge)* : temps écoulé depuis la dernière mesure reçue en secondes (vert si < 30 s, rouge au-delà pour signaler une perte de flux).
+  - *Modèle* : version du modèle LightGBM utilisée pour l'inférence.
+- **Ligne 2 (courbes et seuils agronomiques)** :
+  - *Température mesurée et T max 2h prévue* : comparaison mesure / prévision avec les seuils d'alerte à 27 °C (orange) et 30 °C (rouge).
+  - *Humidité mesurée et HR max 2h prévue* : comparaison mesure / prévision avec le seuil à 90 % (orange).
+  - *Risque maladie (`h90_24h`)* : heures cumulées à HR ≥ 90 % sur les 24 dernières heures, avec seuils à 8 h (orange) et 12 h (rouge).
+- **Ligne 3 (suivi des alertes et performance)** :
+  - *Alertes (`etat ≠ BON`)* : tableau des événements d'alerte (heure, état, T max prévue, HR max prévue, codes d'alerte chaleur et humidité).
+  - *Latence de calcul du Fog (`lat_fog_ms`)* : temps d'exécution de l'inférence côté Fog en millisecondes.
+
+---
+
 ## 5. Essais à reproduire
 
 Pendant la simulation, cliquer sur le DHT22 pour régler la température et l'humidité.
@@ -111,25 +147,59 @@ MOYEN si T max prévue ≥ 27 °C, si HR max prévue ≥ 90 %, ou si l'humidité
 
 ---
 
-## 6. Test sans Wokwi (nœud émulé, facultatif)
+## 6. Mode sécurisé : broker Mosquitto avec mots de passe et contrôle d'accès
 
-Le nœud émulé rejoue des mesures réelles du jeu AGC et mesure le délai entre l'envoi d'une mesure et la réception
-de la prévision. Il utilise le broker local (Mosquitto, dans Docker) :
+Le broker du Fog refuse les connexions anonymes et n'autorise que deux comptes, chacun limité à ses topics
+(`fog/mosquitto/config/acl`) :
 
-1. Dans `fog/docker-compose.yml`, service `inference`, remplacer `MQTT_HOST: broker.emqx.io` par `MQTT_HOST: mosquitto`,
-   puis relancer `docker compose up -d`.
-2. Récupérer le fichier `forecast_series_clean.csv.gz` (dossier `donnees/` de l'archive « IA_Donnees_Modele_Equipe24 »).
+| Compte | Peut publier | Peut lire |
+|---|---|---|
+| `edge24` | `m2i2a/equipe24/edge/+/mesures` | `m2i2a/equipe24/fog/+/prevision` |
+| `fog24` | `m2i2a/equipe24/fog/+/prevision` | `m2i2a/equipe24/edge/+/mesures` |
+
+**Tests de sécurité** (12 vérifications : connexions refusées, publications et lectures interdites) :
+
+```
+pip install paho-mqtt numpy
+python tests/test_securite.py --host localhost --edge-pass <MQTT_EDGE_PASSWORD> --fog-pass <MQTT_FOG_PASSWORD>
+```
+
+**Chaîne complète sécurisée** avec le nœud émulé (Wokwi ne peut pas joindre ce broker sans tunnel) :
+
+1. Dans `fog/.env` : `MQTT_HOST=mosquitto`, `MQTT_USER=fog24`, `MQTT_PASS=` le mot de passe de fog24 ; puis `docker compose up -d`.
+2. Récupérer `series_clean.csv.gz` (produit par `cloud/training/build_dataset.py`, voir section 7).
 3. Lancer :
    ```
-   pip install paho-mqtt numpy
-   python tools/node_emulator.py --host localhost --team equipe24 --series forecast_series_clean.csv.gz --n 200
+   python tools/node_emulator.py --host localhost --user edge24 --password <MQTT_EDGE_PASSWORD> --qos 1 --series series_clean.csv.gz --n 300
    ```
-   Le script affiche le nombre de messages envoyés, reçus et perdus, ainsi que le délai moyen.
-4. Remettre `MQTT_HOST: broker.emqx.io` pour revenir au fonctionnement avec Wokwi.
+   Le script affiche les messages envoyés, reçus et perdus, et le délai mesure → prévision.
+4. Pour revenir à la démonstration avec Wokwi : `MQTT_HOST=broker.emqx.io`, `MQTT_USER=` et `MQTT_PASS=` vides, puis `docker compose up -d`.
 
 ---
 
-## 7. Arrêter
+## 7. Pipeline IA : données, entraînement, quantification
+
+Dans `cloud/training/` (Python 3.10 ou plus) :
+
+```
+pip install -r requirements.txt
+python build_dataset.py --agc <dossier de l'archive Autonomous Greenhouse Challenge extraite> --out data
+python train.py --data data/dataset.csv.gz --models ../models --out results
+python quantize_export.py --models ../models --data data/dataset.csv.gz --out-h ../../edge/greenhouse_model_q.h --out results
+```
+
+- `build_dataset.py` : 281 428 exemples (26 variables, 2 cibles) à partir des 6 serres de l'archive.
+- `train.py` : validation stricte (persistance, régression linéaire de référence, LightGBM), puis modèle final
+  déposé dans `cloud/models` avec un numéro de version ; le Fog le télécharge au prochain contrôle.
+- `quantize_export.py` : export C en float et en version quantifiée (int16 / int8), contrôle de cohérence avec gcc.
+  Nécessite `gcc` (sous Windows : WSL ou MinGW).
+
+Résultats déjà calculés : `cloud/training/results/validation.json` et `quantification.json`.
+L'archive de données (Autonomous Greenhouse Challenge, 2e édition) est publique : https://data.4tu.nl/articles/_/12764777/2
+
+---
+
+## 8. Arrêter
 
 ```
 cd fog
@@ -140,22 +210,23 @@ Les données du Cloud sont conservées dans le volume Docker `cloud-data`. Pour 
 
 ---
 
-## 8. Problèmes fréquents
+## 9. Problèmes fréquents
 
 | Symptôme | Cause et solution |
 |---|---|
 | `open //./pipe/dockerDesktopLinuxEngine: The system cannot find the file specified` | Docker Desktop n'est pas démarré : l'ouvrir et attendre « Engine running ». |
 | `lookup registry-1.docker.io: no such host` | Pas d'accès Internet ou DNS instable : vérifier la connexion, redémarrer Docker Desktop, relancer la commande. |
 | `inference-1` s'arrête au démarrage (`gaierror`) | `broker.emqx.io` n'a pas pu être résolu ; le service redémarre seul (`restart: on-failure`). Sinon : `docker compose start inference`. |
-| L'OLED reste sur « Fog HS » | Le service d'inférence ne tourne pas (`docker compose ps`), ou `MQTT_HOST` n'est pas `broker.emqx.io`. |
+| L'OLED reste sur « Fog HS » | Le service d'inférence ne tourne pas (`docker compose ps`), ou `MQTT_HOST` n'est pas `broker.emqx.io` dans `fog/.env`. |
+| `Créer fog/.env à partir de .env.example` | Le fichier `fog/.env` manque : voir la section 1. |
+| `inference-1` : `Not authorized` | Mode sécurisé avec un mauvais compte ou mot de passe dans `fog/.env` (`MQTT_USER=fog24`). |
 | Des numéros `seq` en double dans `mosquitto_sub` | Une autre simulation publie sur les mêmes topics (autre onglet Wokwi ou autre membre) : n'en garder qu'une. |
 | Le premier build est très long | Téléchargement des bibliothèques Python (numpy, scipy, lightgbm) ; les lancements suivants utilisent le cache. |
 
 ---
 
-## 9. Remarques
+## 10. Remarques
 
-- Topics préfixés `m2i2a/equipe24/` ; aucune donnée personnelle publiée ; aucun mot de passe dans le projet Wokwi.
-- La publication de l'ESP32 est en QoS 0 (la bibliothèque PubSubClient ne publie qu'en QoS 0) ; la prévision du Fog est publiée en QoS 1 et conservée par le broker.
-- Sur un broker public, n'importe qui peut publier sur les mêmes topics : l'ESP32 n'accepte que les prévisions qui répondent à l'une de ses 3 dernières mesures (contrôle du numéro `seq`).
-- Le fichier de contrôle d'accès (`fog/mosquitto/config/acl`) et les lignes d'authentification de `mosquitto.conf` sont écrits mais pas encore activés.
+- Topics préfixés `m2i2a/equipe24/` ; aucune donnée personnelle publiée ; aucun mot de passe dans le projet Wokwi ni dans l'archive (fichier `fog/.env` local).
+- QoS : prévision du Fog en QoS 1, conservée par le broker ; mesures en QoS 1 avec le nœud émulé. L'ESP32 publie en QoS 0 (la bibliothèque PubSubClient ne publie qu'en QoS 0) : une mesure perdue est remplacée 5 min plus tard et détectée par le numéro `seq`.
+- Sur le broker public, l'ESP32 n'accepte que les prévisions qui répondent à l'une de ses 3 dernières mesures (contrôle du numéro `seq`).

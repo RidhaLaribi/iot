@@ -1,0 +1,1814 @@
+{
+ "envoyes": 200,
+ "recus": 200,
+ "perdus": 0,
+ "latence_ms": {
+  "moy": 86.3530349987559,
+  "ecart_type": 8.512717366324493,
+  "p95": 91.4405349874869,
+  "max": 96.92610002821311,
+  "n": 200
+ },
+ "previsions": [
+  {
+   "seq": 1,
+   "ts": "2020-01-20 00:00:00",
+   "t_max_2h": 23.13,
+   "rh_max_2h": 87.54,
+   "etat": "BON",
+   "lat_fog_ms": 3.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 2,
+   "ts": "2020-01-20 00:05:00",
+   "t_max_2h": 23.36,
+   "rh_max_2h": 87.61,
+   "etat": "BON",
+   "lat_fog_ms": 1.19,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 3,
+   "ts": "2020-01-20 00:10:00",
+   "t_max_2h": 23.4,
+   "rh_max_2h": 87.66,
+   "etat": "BON",
+   "lat_fog_ms": 1.12,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 4,
+   "ts": "2020-01-20 00:15:00",
+   "t_max_2h": 23.52,
+   "rh_max_2h": 87.85,
+   "etat": "BON",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 5,
+   "ts": "2020-01-20 00:20:00",
+   "t_max_2h": 23.65,
+   "rh_max_2h": 88.07,
+   "etat": "BON",
+   "lat_fog_ms": 1.1,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 6,
+   "ts": "2020-01-20 00:25:00",
+   "t_max_2h": 24.06,
+   "rh_max_2h": 88.54,
+   "etat": "BON",
+   "lat_fog_ms": 1.34,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 7,
+   "ts": "2020-01-20 00:30:00",
+   "t_max_2h": 24.42,
+   "rh_max_2h": 88.89,
+   "etat": "BON",
+   "lat_fog_ms": 1.18,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 8,
+   "ts": "2020-01-20 00:35:00",
+   "t_max_2h": 24.15,
+   "rh_max_2h": 89.19,
+   "etat": "BON",
+   "lat_fog_ms": 1.14,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 9,
+   "ts": "2020-01-20 00:40:00",
+   "t_max_2h": 23.96,
+   "rh_max_2h": 89.91,
+   "etat": "BON",
+   "lat_fog_ms": 1.2,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 10,
+   "ts": "2020-01-20 00:45:00",
+   "t_max_2h": 23.71,
+   "rh_max_2h": 90.62,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.27,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 11,
+   "ts": "2020-01-20 00:50:00",
+   "t_max_2h": 23.56,
+   "rh_max_2h": 91.82,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.35,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 12,
+   "ts": "2020-01-20 00:55:00",
+   "t_max_2h": 23.14,
+   "rh_max_2h": 92.44,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.22,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 13,
+   "ts": "2020-01-20 01:00:00",
+   "t_max_2h": 22.94,
+   "rh_max_2h": 92.55,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.49,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 14,
+   "ts": "2020-01-20 01:05:00",
+   "t_max_2h": 22.91,
+   "rh_max_2h": 92.56,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.24,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 15,
+   "ts": "2020-01-20 01:10:00",
+   "t_max_2h": 22.88,
+   "rh_max_2h": 92.13,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 16,
+   "ts": "2020-01-20 01:15:00",
+   "t_max_2h": 22.93,
+   "rh_max_2h": 92.09,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.43,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 17,
+   "ts": "2020-01-20 01:20:00",
+   "t_max_2h": 22.8,
+   "rh_max_2h": 92.46,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.13,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 18,
+   "ts": "2020-01-20 01:25:00",
+   "t_max_2h": 22.79,
+   "rh_max_2h": 92.62,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.71,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 19,
+   "ts": "2020-01-20 01:30:00",
+   "t_max_2h": 22.78,
+   "rh_max_2h": 92.62,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.16,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 20,
+   "ts": "2020-01-20 01:35:00",
+   "t_max_2h": 22.97,
+   "rh_max_2h": 92.55,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.11,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 21,
+   "ts": "2020-01-20 01:40:00",
+   "t_max_2h": 22.94,
+   "rh_max_2h": 92.36,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 22,
+   "ts": "2020-01-20 01:45:00",
+   "t_max_2h": 22.76,
+   "rh_max_2h": 92.36,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 23,
+   "ts": "2020-01-20 01:50:00",
+   "t_max_2h": 22.87,
+   "rh_max_2h": 92.11,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.44,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 24,
+   "ts": "2020-01-20 01:55:00",
+   "t_max_2h": 22.87,
+   "rh_max_2h": 92.31,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.3,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 25,
+   "ts": "2020-01-20 02:00:00",
+   "t_max_2h": 22.66,
+   "rh_max_2h": 92.31,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.23,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 26,
+   "ts": "2020-01-20 02:05:00",
+   "t_max_2h": 22.75,
+   "rh_max_2h": 92.8,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.35,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 27,
+   "ts": "2020-01-20 02:10:00",
+   "t_max_2h": 22.85,
+   "rh_max_2h": 93.12,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.18,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 28,
+   "ts": "2020-01-20 02:15:00",
+   "t_max_2h": 22.96,
+   "rh_max_2h": 93.15,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.09,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 29,
+   "ts": "2020-01-20 02:20:00",
+   "t_max_2h": 22.75,
+   "rh_max_2h": 93.09,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.36,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 30,
+   "ts": "2020-01-20 02:25:00",
+   "t_max_2h": 22.87,
+   "rh_max_2h": 92.37,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.32,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 31,
+   "ts": "2020-01-20 02:30:00",
+   "t_max_2h": 22.97,
+   "rh_max_2h": 92.76,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 32,
+   "ts": "2020-01-20 02:35:00",
+   "t_max_2h": 22.97,
+   "rh_max_2h": 93.53,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.63,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 33,
+   "ts": "2020-01-20 02:40:00",
+   "t_max_2h": 22.97,
+   "rh_max_2h": 93.48,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.27,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 34,
+   "ts": "2020-01-20 02:45:00",
+   "t_max_2h": 22.87,
+   "rh_max_2h": 93.66,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.14,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 35,
+   "ts": "2020-01-20 02:50:00",
+   "t_max_2h": 22.96,
+   "rh_max_2h": 93.74,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.1,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 36,
+   "ts": "2020-01-20 02:55:00",
+   "t_max_2h": 22.86,
+   "rh_max_2h": 93.72,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.08,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 37,
+   "ts": "2020-01-20 03:00:00",
+   "t_max_2h": 23.03,
+   "rh_max_2h": 93.26,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.4,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 38,
+   "ts": "2020-01-20 03:05:00",
+   "t_max_2h": 22.97,
+   "rh_max_2h": 93.66,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.43,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 39,
+   "ts": "2020-01-20 03:10:00",
+   "t_max_2h": 23.09,
+   "rh_max_2h": 94.2,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.13,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 40,
+   "ts": "2020-01-20 03:15:00",
+   "t_max_2h": 22.97,
+   "rh_max_2h": 93.8,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.35,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 41,
+   "ts": "2020-01-20 03:20:00",
+   "t_max_2h": 23.04,
+   "rh_max_2h": 93.11,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.35,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 42,
+   "ts": "2020-01-20 03:25:00",
+   "t_max_2h": 23.04,
+   "rh_max_2h": 93.46,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.16,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 43,
+   "ts": "2020-01-20 03:30:00",
+   "t_max_2h": 22.99,
+   "rh_max_2h": 94.17,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.1,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 44,
+   "ts": "2020-01-20 03:35:00",
+   "t_max_2h": 23.2,
+   "rh_max_2h": 93.12,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.2,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 45,
+   "ts": "2020-01-20 03:40:00",
+   "t_max_2h": 23.28,
+   "rh_max_2h": 93.99,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.3,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 46,
+   "ts": "2020-01-20 03:45:00",
+   "t_max_2h": 23.18,
+   "rh_max_2h": 93.91,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.28,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 47,
+   "ts": "2020-01-20 03:50:00",
+   "t_max_2h": 23.16,
+   "rh_max_2h": 93.96,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.28,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 48,
+   "ts": "2020-01-20 03:55:00",
+   "t_max_2h": 23.28,
+   "rh_max_2h": 93.68,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.37,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 49,
+   "ts": "2020-01-20 04:00:00",
+   "t_max_2h": 23.14,
+   "rh_max_2h": 93.18,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.18,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 50,
+   "ts": "2020-01-20 04:05:00",
+   "t_max_2h": 23.26,
+   "rh_max_2h": 93.76,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.07,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 51,
+   "ts": "2020-01-20 04:10:00",
+   "t_max_2h": 23.19,
+   "rh_max_2h": 93.96,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.06,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 52,
+   "ts": "2020-01-20 04:15:00",
+   "t_max_2h": 23.17,
+   "rh_max_2h": 93.39,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.07,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 53,
+   "ts": "2020-01-20 04:20:00",
+   "t_max_2h": 23.27,
+   "rh_max_2h": 93.91,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 54,
+   "ts": "2020-01-20 04:25:00",
+   "t_max_2h": 23.3,
+   "rh_max_2h": 94.47,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.41,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 55,
+   "ts": "2020-01-20 04:30:00",
+   "t_max_2h": 23.59,
+   "rh_max_2h": 93.53,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.22,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 56,
+   "ts": "2020-01-20 04:35:00",
+   "t_max_2h": 23.54,
+   "rh_max_2h": 93.43,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.16,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 57,
+   "ts": "2020-01-20 04:40:00",
+   "t_max_2h": 23.25,
+   "rh_max_2h": 93.07,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.23,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 58,
+   "ts": "2020-01-20 04:45:00",
+   "t_max_2h": 23.45,
+   "rh_max_2h": 94.05,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.12,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 59,
+   "ts": "2020-01-20 04:50:00",
+   "t_max_2h": 23.67,
+   "rh_max_2h": 92.81,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.03,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 60,
+   "ts": "2020-01-20 04:55:00",
+   "t_max_2h": 23.69,
+   "rh_max_2h": 93.06,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 61,
+   "ts": "2020-01-20 05:00:00",
+   "t_max_2h": 23.63,
+   "rh_max_2h": 93.72,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.2,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 62,
+   "ts": "2020-01-20 05:05:00",
+   "t_max_2h": 23.72,
+   "rh_max_2h": 94.75,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.55,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 63,
+   "ts": "2020-01-20 05:10:00",
+   "t_max_2h": 23.65,
+   "rh_max_2h": 95.42,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.27,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 64,
+   "ts": "2020-01-20 05:15:00",
+   "t_max_2h": 23.57,
+   "rh_max_2h": 96.0,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 65,
+   "ts": "2020-01-20 05:20:00",
+   "t_max_2h": 23.66,
+   "rh_max_2h": 95.3,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.19,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 66,
+   "ts": "2020-01-20 05:25:00",
+   "t_max_2h": 23.57,
+   "rh_max_2h": 95.39,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.98,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 67,
+   "ts": "2020-01-20 05:30:00",
+   "t_max_2h": 23.67,
+   "rh_max_2h": 95.84,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 68,
+   "ts": "2020-01-20 05:35:00",
+   "t_max_2h": 23.57,
+   "rh_max_2h": 95.88,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.18,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 69,
+   "ts": "2020-01-20 05:40:00",
+   "t_max_2h": 23.48,
+   "rh_max_2h": 96.02,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.29,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 70,
+   "ts": "2020-01-20 05:45:00",
+   "t_max_2h": 23.49,
+   "rh_max_2h": 95.89,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.07,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 71,
+   "ts": "2020-01-20 05:50:00",
+   "t_max_2h": 23.5,
+   "rh_max_2h": 95.26,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.0,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 72,
+   "ts": "2020-01-20 05:55:00",
+   "t_max_2h": 23.58,
+   "rh_max_2h": 95.81,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.1,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 73,
+   "ts": "2020-01-20 06:00:00",
+   "t_max_2h": 23.48,
+   "rh_max_2h": 96.54,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.89,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 74,
+   "ts": "2020-01-20 06:05:00",
+   "t_max_2h": 23.6,
+   "rh_max_2h": 96.36,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.97,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 75,
+   "ts": "2020-01-20 06:10:00",
+   "t_max_2h": 23.52,
+   "rh_max_2h": 96.18,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.06,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 76,
+   "ts": "2020-01-20 06:15:00",
+   "t_max_2h": 23.45,
+   "rh_max_2h": 95.74,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.44,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 77,
+   "ts": "2020-01-20 06:20:00",
+   "t_max_2h": 23.62,
+   "rh_max_2h": 95.71,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.94,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 78,
+   "ts": "2020-01-20 06:25:00",
+   "t_max_2h": 23.43,
+   "rh_max_2h": 95.54,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.07,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 79,
+   "ts": "2020-01-20 06:30:00",
+   "t_max_2h": 23.64,
+   "rh_max_2h": 95.81,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.92,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 80,
+   "ts": "2020-01-20 06:35:00",
+   "t_max_2h": 23.56,
+   "rh_max_2h": 96.0,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.09,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 81,
+   "ts": "2020-01-20 06:40:00",
+   "t_max_2h": 23.75,
+   "rh_max_2h": 95.7,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.12,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 82,
+   "ts": "2020-01-20 06:45:00",
+   "t_max_2h": 23.68,
+   "rh_max_2h": 95.78,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.0,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 83,
+   "ts": "2020-01-20 06:50:00",
+   "t_max_2h": 24.04,
+   "rh_max_2h": 95.68,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.02,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 84,
+   "ts": "2020-01-20 06:55:00",
+   "t_max_2h": 23.88,
+   "rh_max_2h": 95.78,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 85,
+   "ts": "2020-01-20 07:00:00",
+   "t_max_2h": 23.92,
+   "rh_max_2h": 95.97,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.23,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 86,
+   "ts": "2020-01-20 07:05:00",
+   "t_max_2h": 23.95,
+   "rh_max_2h": 95.75,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 87,
+   "ts": "2020-01-20 07:10:00",
+   "t_max_2h": 24.02,
+   "rh_max_2h": 95.95,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.23,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 88,
+   "ts": "2020-01-20 07:15:00",
+   "t_max_2h": 24.04,
+   "rh_max_2h": 95.87,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.22,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 89,
+   "ts": "2020-01-20 07:20:00",
+   "t_max_2h": 24.16,
+   "rh_max_2h": 95.88,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 90,
+   "ts": "2020-01-20 07:25:00",
+   "t_max_2h": 24.16,
+   "rh_max_2h": 95.57,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.96,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 91,
+   "ts": "2020-01-20 07:30:00",
+   "t_max_2h": 24.39,
+   "rh_max_2h": 95.57,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.2,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 92,
+   "ts": "2020-01-20 07:35:00",
+   "t_max_2h": 24.51,
+   "rh_max_2h": 95.55,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 93,
+   "ts": "2020-01-20 07:40:00",
+   "t_max_2h": 24.39,
+   "rh_max_2h": 95.84,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.34,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 94,
+   "ts": "2020-01-20 07:45:00",
+   "t_max_2h": 24.7,
+   "rh_max_2h": 95.98,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.11,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 95,
+   "ts": "2020-01-20 07:50:00",
+   "t_max_2h": 24.54,
+   "rh_max_2h": 95.73,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.28,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 96,
+   "ts": "2020-01-20 07:55:00",
+   "t_max_2h": 24.63,
+   "rh_max_2h": 95.69,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.33,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 97,
+   "ts": "2020-01-20 08:00:00",
+   "t_max_2h": 24.6,
+   "rh_max_2h": 94.39,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.27,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 98,
+   "ts": "2020-01-20 08:05:00",
+   "t_max_2h": 24.95,
+   "rh_max_2h": 94.12,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.19,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 99,
+   "ts": "2020-01-20 08:10:00",
+   "t_max_2h": 25.1,
+   "rh_max_2h": 95.1,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.31,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 100,
+   "ts": "2020-01-20 08:15:00",
+   "t_max_2h": 24.89,
+   "rh_max_2h": 95.29,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.23,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 101,
+   "ts": "2020-01-20 08:20:00",
+   "t_max_2h": 25.19,
+   "rh_max_2h": 94.23,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.1,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 102,
+   "ts": "2020-01-20 08:25:00",
+   "t_max_2h": 25.18,
+   "rh_max_2h": 95.39,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.04,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 103,
+   "ts": "2020-01-20 08:30:00",
+   "t_max_2h": 25.25,
+   "rh_max_2h": 95.57,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.5,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 104,
+   "ts": "2020-01-20 08:35:00",
+   "t_max_2h": 25.45,
+   "rh_max_2h": 94.55,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 105,
+   "ts": "2020-01-20 08:40:00",
+   "t_max_2h": 25.51,
+   "rh_max_2h": 94.56,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.09,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 106,
+   "ts": "2020-01-20 08:45:00",
+   "t_max_2h": 25.61,
+   "rh_max_2h": 94.83,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 107,
+   "ts": "2020-01-20 08:50:00",
+   "t_max_2h": 25.75,
+   "rh_max_2h": 94.32,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.51,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 108,
+   "ts": "2020-01-20 08:55:00",
+   "t_max_2h": 26.24,
+   "rh_max_2h": 93.52,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 109,
+   "ts": "2020-01-20 09:00:00",
+   "t_max_2h": 26.2,
+   "rh_max_2h": 93.31,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.06,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 110,
+   "ts": "2020-01-20 09:05:00",
+   "t_max_2h": 26.4,
+   "rh_max_2h": 91.03,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.01,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 111,
+   "ts": "2020-01-20 09:10:00",
+   "t_max_2h": 26.39,
+   "rh_max_2h": 89.11,
+   "etat": "BON",
+   "lat_fog_ms": 1.0,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 112,
+   "ts": "2020-01-20 09:15:00",
+   "t_max_2h": 26.18,
+   "rh_max_2h": 89.43,
+   "etat": "BON",
+   "lat_fog_ms": 1.06,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 113,
+   "ts": "2020-01-20 09:20:00",
+   "t_max_2h": 26.29,
+   "rh_max_2h": 89.61,
+   "etat": "BON",
+   "lat_fog_ms": 1.12,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 114,
+   "ts": "2020-01-20 09:25:00",
+   "t_max_2h": 26.49,
+   "rh_max_2h": 89.23,
+   "etat": "BON",
+   "lat_fog_ms": 0.93,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 115,
+   "ts": "2020-01-20 09:30:00",
+   "t_max_2h": 26.52,
+   "rh_max_2h": 89.71,
+   "etat": "BON",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 116,
+   "ts": "2020-01-20 09:35:00",
+   "t_max_2h": 26.82,
+   "rh_max_2h": 88.81,
+   "etat": "BON",
+   "lat_fog_ms": 1.01,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 117,
+   "ts": "2020-01-20 09:40:00",
+   "t_max_2h": 26.86,
+   "rh_max_2h": 89.02,
+   "etat": "BON",
+   "lat_fog_ms": 1.22,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 118,
+   "ts": "2020-01-20 09:45:00",
+   "t_max_2h": 26.74,
+   "rh_max_2h": 88.75,
+   "etat": "BON",
+   "lat_fog_ms": 0.95,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 119,
+   "ts": "2020-01-20 09:50:00",
+   "t_max_2h": 27.01,
+   "rh_max_2h": 88.95,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.06,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 120,
+   "ts": "2020-01-20 09:55:00",
+   "t_max_2h": 27.14,
+   "rh_max_2h": 88.94,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.03,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 121,
+   "ts": "2020-01-20 10:00:00",
+   "t_max_2h": 27.27,
+   "rh_max_2h": 89.05,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.23,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 122,
+   "ts": "2020-01-20 10:05:00",
+   "t_max_2h": 27.49,
+   "rh_max_2h": 89.27,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.99,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 123,
+   "ts": "2020-01-20 10:10:00",
+   "t_max_2h": 27.5,
+   "rh_max_2h": 89.39,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.96,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 124,
+   "ts": "2020-01-20 10:15:00",
+   "t_max_2h": 27.58,
+   "rh_max_2h": 89.45,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.22,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 125,
+   "ts": "2020-01-20 10:20:00",
+   "t_max_2h": 27.62,
+   "rh_max_2h": 89.12,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.3,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 126,
+   "ts": "2020-01-20 10:25:00",
+   "t_max_2h": 27.74,
+   "rh_max_2h": 89.83,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.24,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 127,
+   "ts": "2020-01-20 10:30:00",
+   "t_max_2h": 27.94,
+   "rh_max_2h": 89.65,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.03,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 128,
+   "ts": "2020-01-20 10:35:00",
+   "t_max_2h": 27.95,
+   "rh_max_2h": 89.1,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 129,
+   "ts": "2020-01-20 10:40:00",
+   "t_max_2h": 28.11,
+   "rh_max_2h": 89.28,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.29,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 130,
+   "ts": "2020-01-20 10:45:00",
+   "t_max_2h": 28.11,
+   "rh_max_2h": 89.66,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 131,
+   "ts": "2020-01-20 10:50:00",
+   "t_max_2h": 28.2,
+   "rh_max_2h": 89.25,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 132,
+   "ts": "2020-01-20 10:55:00",
+   "t_max_2h": 28.06,
+   "rh_max_2h": 88.81,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.54,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 133,
+   "ts": "2020-01-20 11:00:00",
+   "t_max_2h": 28.21,
+   "rh_max_2h": 89.21,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.11,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 134,
+   "ts": "2020-01-20 11:05:00",
+   "t_max_2h": 28.18,
+   "rh_max_2h": 88.97,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.45,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 135,
+   "ts": "2020-01-20 11:10:00",
+   "t_max_2h": 28.06,
+   "rh_max_2h": 89.4,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.1,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 136,
+   "ts": "2020-01-20 11:15:00",
+   "t_max_2h": 27.98,
+   "rh_max_2h": 89.54,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.33,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 137,
+   "ts": "2020-01-20 11:20:00",
+   "t_max_2h": 28.33,
+   "rh_max_2h": 89.11,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.19,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 138,
+   "ts": "2020-01-20 11:25:00",
+   "t_max_2h": 28.28,
+   "rh_max_2h": 89.47,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.19,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 139,
+   "ts": "2020-01-20 11:30:00",
+   "t_max_2h": 28.35,
+   "rh_max_2h": 89.23,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.24,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 140,
+   "ts": "2020-01-20 11:35:00",
+   "t_max_2h": 28.64,
+   "rh_max_2h": 89.27,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.09,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 141,
+   "ts": "2020-01-20 11:40:00",
+   "t_max_2h": 28.68,
+   "rh_max_2h": 89.51,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 142,
+   "ts": "2020-01-20 11:45:00",
+   "t_max_2h": 28.88,
+   "rh_max_2h": 90.17,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.16,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 143,
+   "ts": "2020-01-20 11:50:00",
+   "t_max_2h": 28.85,
+   "rh_max_2h": 90.33,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.87,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 144,
+   "ts": "2020-01-20 11:55:00",
+   "t_max_2h": 28.87,
+   "rh_max_2h": 89.81,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.99,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 145,
+   "ts": "2020-01-20 12:00:00",
+   "t_max_2h": 28.54,
+   "rh_max_2h": 90.01,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.93,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 146,
+   "ts": "2020-01-20 12:05:00",
+   "t_max_2h": 28.5,
+   "rh_max_2h": 90.37,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.22,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 147,
+   "ts": "2020-01-20 12:10:00",
+   "t_max_2h": 28.47,
+   "rh_max_2h": 89.68,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.29,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 148,
+   "ts": "2020-01-20 12:15:00",
+   "t_max_2h": 28.56,
+   "rh_max_2h": 89.78,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.51,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 149,
+   "ts": "2020-01-20 12:20:00",
+   "t_max_2h": 28.79,
+   "rh_max_2h": 89.72,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.16,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 150,
+   "ts": "2020-01-20 12:25:00",
+   "t_max_2h": 28.6,
+   "rh_max_2h": 89.78,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.14,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 151,
+   "ts": "2020-01-20 12:30:00",
+   "t_max_2h": 28.63,
+   "rh_max_2h": 90.19,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.18,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 152,
+   "ts": "2020-01-20 12:35:00",
+   "t_max_2h": 28.5,
+   "rh_max_2h": 89.66,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.24,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 153,
+   "ts": "2020-01-20 12:40:00",
+   "t_max_2h": 28.28,
+   "rh_max_2h": 89.77,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.04,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 154,
+   "ts": "2020-01-20 12:45:00",
+   "t_max_2h": 28.31,
+   "rh_max_2h": 89.64,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.4,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 155,
+   "ts": "2020-01-20 12:50:00",
+   "t_max_2h": 28.26,
+   "rh_max_2h": 89.85,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.05,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 156,
+   "ts": "2020-01-20 12:55:00",
+   "t_max_2h": 28.44,
+   "rh_max_2h": 89.15,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 157,
+   "ts": "2020-01-20 13:00:00",
+   "t_max_2h": 28.33,
+   "rh_max_2h": 89.06,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.16,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 158,
+   "ts": "2020-01-20 13:05:00",
+   "t_max_2h": 28.07,
+   "rh_max_2h": 89.02,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.13,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 159,
+   "ts": "2020-01-20 13:10:00",
+   "t_max_2h": 28.28,
+   "rh_max_2h": 89.5,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.19,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 160,
+   "ts": "2020-01-20 13:15:00",
+   "t_max_2h": 28.63,
+   "rh_max_2h": 88.8,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.14,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 161,
+   "ts": "2020-01-20 13:20:00",
+   "t_max_2h": 28.35,
+   "rh_max_2h": 89.3,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.34,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 162,
+   "ts": "2020-01-20 13:25:00",
+   "t_max_2h": 28.16,
+   "rh_max_2h": 89.6,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.25,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 163,
+   "ts": "2020-01-20 13:30:00",
+   "t_max_2h": 28.02,
+   "rh_max_2h": 89.23,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.2,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 164,
+   "ts": "2020-01-20 13:35:00",
+   "t_max_2h": 28.16,
+   "rh_max_2h": 89.69,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.88,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 165,
+   "ts": "2020-01-20 13:40:00",
+   "t_max_2h": 27.92,
+   "rh_max_2h": 88.88,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.26,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 166,
+   "ts": "2020-01-20 13:45:00",
+   "t_max_2h": 27.84,
+   "rh_max_2h": 88.69,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.24,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 167,
+   "ts": "2020-01-20 13:50:00",
+   "t_max_2h": 27.76,
+   "rh_max_2h": 88.1,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.33,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 168,
+   "ts": "2020-01-20 13:55:00",
+   "t_max_2h": 27.71,
+   "rh_max_2h": 88.08,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.11,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 169,
+   "ts": "2020-01-20 14:00:00",
+   "t_max_2h": 27.79,
+   "rh_max_2h": 87.78,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.27,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 170,
+   "ts": "2020-01-20 14:05:00",
+   "t_max_2h": 27.75,
+   "rh_max_2h": 87.79,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.32,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 171,
+   "ts": "2020-01-20 14:10:00",
+   "t_max_2h": 27.66,
+   "rh_max_2h": 87.62,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.17,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 172,
+   "ts": "2020-01-20 14:15:00",
+   "t_max_2h": 27.71,
+   "rh_max_2h": 87.14,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.21,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 173,
+   "ts": "2020-01-20 14:20:00",
+   "t_max_2h": 27.71,
+   "rh_max_2h": 87.52,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.18,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 174,
+   "ts": "2020-01-20 14:25:00",
+   "t_max_2h": 28.03,
+   "rh_max_2h": 88.36,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.22,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 175,
+   "ts": "2020-01-20 14:30:00",
+   "t_max_2h": 28.43,
+   "rh_max_2h": 91.37,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.08,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 176,
+   "ts": "2020-01-20 14:35:00",
+   "t_max_2h": 28.4,
+   "rh_max_2h": 93.12,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.3,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 177,
+   "ts": "2020-01-20 14:40:00",
+   "t_max_2h": 28.4,
+   "rh_max_2h": 92.61,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.2,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 178,
+   "ts": "2020-01-20 14:45:00",
+   "t_max_2h": 28.39,
+   "rh_max_2h": 92.19,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.23,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 179,
+   "ts": "2020-01-20 14:50:00",
+   "t_max_2h": 28.31,
+   "rh_max_2h": 92.96,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.0,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 180,
+   "ts": "2020-01-20 14:55:00",
+   "t_max_2h": 28.41,
+   "rh_max_2h": 93.79,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.24,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 181,
+   "ts": "2020-01-20 15:00:00",
+   "t_max_2h": 28.29,
+   "rh_max_2h": 93.67,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.18,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 182,
+   "ts": "2020-01-20 15:05:00",
+   "t_max_2h": 28.29,
+   "rh_max_2h": 94.28,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.2,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 183,
+   "ts": "2020-01-20 15:10:00",
+   "t_max_2h": 28.18,
+   "rh_max_2h": 94.57,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.08,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 184,
+   "ts": "2020-01-20 15:15:00",
+   "t_max_2h": 28.07,
+   "rh_max_2h": 94.59,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.13,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 185,
+   "ts": "2020-01-20 15:20:00",
+   "t_max_2h": 28.16,
+   "rh_max_2h": 94.61,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.16,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 186,
+   "ts": "2020-01-20 15:25:00",
+   "t_max_2h": 27.99,
+   "rh_max_2h": 93.22,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.34,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 187,
+   "ts": "2020-01-20 15:30:00",
+   "t_max_2h": 28.1,
+   "rh_max_2h": 93.84,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 188,
+   "ts": "2020-01-20 15:35:00",
+   "t_max_2h": 28.0,
+   "rh_max_2h": 94.1,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.4,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 189,
+   "ts": "2020-01-20 15:40:00",
+   "t_max_2h": 27.9,
+   "rh_max_2h": 94.39,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.02,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 190,
+   "ts": "2020-01-20 15:45:00",
+   "t_max_2h": 27.7,
+   "rh_max_2h": 93.88,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.41,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 191,
+   "ts": "2020-01-20 15:50:00",
+   "t_max_2h": 27.7,
+   "rh_max_2h": 94.0,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.42,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 192,
+   "ts": "2020-01-20 15:55:00",
+   "t_max_2h": 27.8,
+   "rh_max_2h": 93.46,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.98,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 193,
+   "ts": "2020-01-20 16:00:00",
+   "t_max_2h": 27.8,
+   "rh_max_2h": 92.96,
+   "etat": "MOYEN",
+   "lat_fog_ms": 0.97,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 194,
+   "ts": "2020-01-20 16:05:00",
+   "t_max_2h": 27.8,
+   "rh_max_2h": 93.35,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.19,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 195,
+   "ts": "2020-01-20 16:10:00",
+   "t_max_2h": 27.7,
+   "rh_max_2h": 93.59,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.15,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 196,
+   "ts": "2020-01-20 16:15:00",
+   "t_max_2h": 27.57,
+   "rh_max_2h": 93.57,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.28,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 197,
+   "ts": "2020-01-20 16:20:00",
+   "t_max_2h": 27.69,
+   "rh_max_2h": 93.19,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.51,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 198,
+   "ts": "2020-01-20 16:25:00",
+   "t_max_2h": 27.63,
+   "rh_max_2h": 93.19,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.38,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 199,
+   "ts": "2020-01-20 16:30:00",
+   "t_max_2h": 27.62,
+   "rh_max_2h": 93.52,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.14,
+   "model": "cloud-2026-12-18"
+  },
+  {
+   "seq": 200,
+   "ts": "2020-01-20 16:35:00",
+   "t_max_2h": 27.49,
+   "rh_max_2h": 93.6,
+   "etat": "MOYEN",
+   "lat_fog_ms": 1.24,
+   "model": "cloud-2026-12-18"
+  }
+ ]
+}

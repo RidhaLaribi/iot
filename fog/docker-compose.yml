@@ -13,7 +13,8 @@ services:
     # Crée le fichier de mots de passe (chiffrés) et copie l'ACL dans le conteneur avec des droits restreints
     # (Mosquitto refuse les fichiers lisibles par tous), puis lance le broker.
     command: >
-      sh -c 'mosquitto_passwd -c -b /mosquitto/data/passwd edge24 "$$EDGE_PASS" &&
+      sh -c 'rm -f /mosquitto/data/passwd /mosquitto/data/acl &&
+             mosquitto_passwd -c -b /mosquitto/data/passwd edge24 "$$EDGE_PASS" &&
              mosquitto_passwd -b /mosquitto/data/passwd fog24 "$$FOG_PASS" &&
              cp /mosquitto/config/acl /mosquitto/data/acl &&
              chown mosquitto:mosquitto /mosquitto/data/passwd /mosquitto/data/acl &&
@@ -37,5 +38,20 @@ services:
     volumes: ["cloud-data:/app/data"]
     environment:
       DB_PATH: /app/data/cloud.db
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: on-failure
+    depends_on: [cloud]
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - cloud-data:/data:ro
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    environment:
+      GF_INSTALL_PLUGINS: frser-sqlite-datasource
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Créer GRAFANA_ADMIN_PASSWORD dans fog/.env}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/serre1.json
 volumes:
   cloud-data:
+  grafana-data:

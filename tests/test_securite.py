@@ -89,8 +89,11 @@ rc, _ = publish(*E, "m2i2a/equipe25/edge/serre1/mesures"); check("edge24 écrit 
 # Lecture : Mosquitto accepte l'abonnement mais ne remet pas les messages interdits en lecture.
 rc, got = publish(*E, MES, *E); check("edge24 tente de lire les mesures (espionnage)", "bloqué", "autorisé" if got else "bloqué", "message non remis à l'abonné" if not got else "message remis")
 s_, _ = connect(*E); s_.subscribe(f"{BASE}/#", qos=1); time.sleep(0.5)
-rc, _ = publish(*E, MES); time.sleep(0.5); got = len(s_.box["msgs"]) > 0; s_.loop_stop(); s_.disconnect()
-check("edge24 s'abonne à tous les topics de l'équipe", "bloqué", "autorisé" if got else "bloqué", "aucun message remis" if not got else "messages remis")
+p_, _ = connect(*E); mark = uuid.uuid4().hex
+p_.publish(MES, json.dumps({"test": mark}), qos=1).wait_for_publish(3); time.sleep(0.8)
+got = any(mark in m for _, m in s_.box["msgs"])
+for c_ in (s_, p_): c_.loop_stop(); c_.disconnect()
+check("edge24 s'abonne à tous les topics de l'équipe (lecture des mesures)", "bloqué", "autorisé" if got else "bloqué", "message du test non remis" if not got else "message du test remis")
 
 w = max(len(r["test"]) for r in results)
 for r in results:
