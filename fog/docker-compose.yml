@@ -1,0 +1,57 @@
+# Fog (PC / VM) : broker Mosquitto sécurisé + service d'inférence ; Cloud : conteneur séparé sur le même PC.
+# Avant le premier lancement : copier .env.example en .env et choisir les mots de passe.
+# Lancer : docker compose up --build
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2
+    restart: on-failure
+    ports: ["1883:1883"]
+    volumes: ["./mosquitto/config:/mosquitto/config:ro"]
+    environment:
+      EDGE_PASS: ${MQTT_EDGE_PASSWORD:?Créer fog/.env à partir de .env.example}
+      FOG_PASS: ${MQTT_FOG_PASSWORD:?Créer fog/.env à partir de .env.example}
+    # Crée le fichier de mots de passe (chiffrés) et copie l'ACL dans le conteneur avec des droits restreints
+    # (Mosquitto refuse les fichiers lisibles par tous), puis lance le broker.
+    command: >
+      sh -c 'rm -f /mosquitto/data/passwd /mosquitto/data/acl &&
+             mosquitto_passwd -c -b /mosquitto/data/passwd edge24 "$$EDGE_PASS" &&
+             mosquitto_passwd -b /mosquitto/data/passwd fog24 "$$FOG_PASS" &&
+             cp /mosquitto/config/acl /mosquitto/data/acl &&
+             chown mosquitto:mosquitto /mosquitto/data/passwd /mosquitto/data/acl &&
+             chmod 0700 /mosquitto/data/passwd /mosquitto/data/acl &&
+             exec mosquitto -c /mosquitto/config/mosquitto.conf'
+  inference:
+    build: ./inference
+    restart: on-failure           # redémarre si le broker est injoignable au démarrage (DNS instable)
+    depends_on: [mosquitto, cloud]
+    environment:
+      MQTT_HOST: ${MQTT_HOST:-broker.emqx.io}   # broker.emqx.io avec Wokwi (option A) ; mosquitto en mode sécurisé
+      MQTT_USER: ${MQTT_USER:-}
+      MQTT_PASS: ${MQTT_PASS:-}
+      TEAM: equipe24
+      CLOUD_URL: http://cloud:8000
+      WARMUP_CSV: /app/warmup_24h.csv   # 24 h de mesures rejouées (jeu AGC) pour que la prévision démarre tout de suite
+  cloud:
+    build: ../cloud
+    restart: on-failure
+    ports: ["8000:8000"]
+    volumes: ["cloud-data:/app/data"]
+    environment:
+      DB_PATH: /app/data/cloud.db
+  grafana:
+    image: grafana/grafana:11.4.0
+    restart: on-failure
+    depends_on: [cloud]
+    ports: ["127.0.0.1:3000:3000"]
+    volumes:
+      - cloud-data:/data:ro
+      - grafana-data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+    environment:
+      GF_INSTALL_PLUGINS: frser-sqlite-datasource
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?Créer GRAFANA_ADMIN_PASSWORD dans fog/.env}
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/grafana/provisioning/dashboards/serre1.json
+volumes:
+  cloud-data:
+  grafana-data:

@@ -1,0 +1,4 @@
+lightgbm==4.*
+numpy
+paho-mqtt>=2.0,<3
+requests

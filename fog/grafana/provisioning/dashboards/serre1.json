@@ -1,0 +1,793 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 1,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [
+            {
+              "options": {
+                "ATTENTE": { "color": "blue", "index": 3, "text": "ATTENTE" },
+                "BON": { "color": "green", "index": 0, "text": "BON" },
+                "MAUVAIS": { "color": "red", "index": 2, "text": "MAUVAIS" },
+                "MOYEN": { "color": "orange", "index": 1, "text": "MOYEN" }
+              },
+              "type": "value"
+            }
+          ],
+          "noValue": "Aucune donnée",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "text", "value": null }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 3, "x": 0, "y": 0 },
+      "id": 1,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "/.*/",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT json_extract(prevision, '$.etat') AS etat\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT json_extract(prevision, '$.etat') AS etat\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "État actuel",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1,
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 27 },
+              { "color": "red", "value": 30 }
+            ]
+          },
+          "unit": "celsius"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 2, "x": 3, "y": 0 },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT CAST(json_extract(mesure, '$.t') AS REAL) AS T\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT CAST(json_extract(mesure, '$.t') AS REAL) AS T\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "T",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1,
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 90 }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 2, "x": 5, "y": 0 },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "area",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT CAST(json_extract(mesure, '$.h') AS REAL) AS HR\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT CAST(json_extract(mesure, '$.h') AS REAL) AS HR\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "HR",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "yellow", "value": null }
+            ]
+          },
+          "unit": "lux"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 3, "x": 7, "y": 0 },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT CAST(json_extract(mesure, '$.lux') AS REAL) AS lux\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT CAST(json_extract(mesure, '$.lux') AS REAL) AS lux\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "Lumière",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "blue", "value": null }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 2, "x": 10, "y": 0 },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT CAST(json_extract(mesure, '$.soil') AS REAL) AS sol\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT CAST(json_extract(mesure, '$.soil') AS REAL) AS sol\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "Sol",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1,
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 27 },
+              { "color": "red", "value": 30 }
+            ]
+          },
+          "unit": "celsius"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 3, "x": 12, "y": 0 },
+      "id": 6,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT CAST(json_extract(prevision, '$.t_max_2h') AS REAL) AS t_max_2h\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT CAST(json_extract(prevision, '$.t_max_2h') AS REAL) AS t_max_2h\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "T max 2h prévue",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 1,
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 90 }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 3, "x": 15, "y": 0 },
+      "id": 7,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "auto",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT CAST(json_extract(prevision, '$.rh_max_2h') AS REAL) AS rh_max_2h\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT CAST(json_extract(prevision, '$.rh_max_2h') AS REAL) AS rh_max_2h\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "HR max 2h",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "thresholds" },
+          "decimals": 0,
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "red", "value": 30 }
+            ]
+          },
+          "unit": "s"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 2, "x": 18, "y": 0 },
+      "id": 8,
+      "options": {
+        "colorMode": "background",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT MAX(0, CAST(strftime('%s', 'now') AS INTEGER) - CAST(MAX(recu) AS INTEGER)) AS age_s\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu <= $__to / 1000.0",
+          "queryType": "table",
+          "rawQueryText": "SELECT MAX(0, CAST(strftime('%s', 'now') AS INTEGER) - CAST(MAX(recu) AS INTEGER)) AS age_s\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu <= $__to / 1000.0",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "Fog (âge)",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "fixed", "fixedColor": "text" },
+          "noValue": "--",
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "text", "value": null }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 4, "w": 4, "x": 20, "y": 0 },
+      "id": 9,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "orientation": "auto",
+        "percentChangeColorMode": "standard",
+        "reduceOptions": {
+          "calcs": ["lastNotNull"],
+          "fields": "/.*/",
+          "values": false
+        },
+        "showPercentChange": false,
+        "textMode": "value",
+        "wideLayout": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT json_extract(prevision, '$.model') AS model\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "queryType": "table",
+          "rawQueryText": "SELECT json_extract(prevision, '$.model') AS model\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 1",
+          "refId": "A",
+          "timeColumns": []
+        }
+      ],
+      "title": "Modèle",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisLabel": "°C",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "thresholdsStyle": { "mode": "line" }
+          },
+          "decimals": 1,
+          "softMax": 32,
+          "softMin": 20,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 27 },
+              { "color": "red", "value": 30 }
+            ]
+          },
+          "unit": "celsius"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 0, "y": 4 },
+      "id": 10,
+      "options": {
+        "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(mesure, '$.t') AS REAL) AS \"T mesurée\",\n  CAST(json_extract(prevision, '$.t_max_2h') AS REAL) AS \"T max 2h prévue\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "queryType": "time series",
+          "rawQueryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(mesure, '$.t') AS REAL) AS \"T mesurée\",\n  CAST(json_extract(prevision, '$.t_max_2h') AS REAL) AS \"T max 2h prévue\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "refId": "A",
+          "timeColumns": ["time"]
+        }
+      ],
+      "title": "Température mesurée et T max 2h prévue",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisLabel": "%",
+            "drawStyle": "line",
+            "fillOpacity": 10,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "thresholdsStyle": { "mode": "line" }
+          },
+          "decimals": 1,
+          "max": 100,
+          "min": 30,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 90 }
+            ]
+          },
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 8, "y": 4 },
+      "id": 11,
+      "options": {
+        "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "multi", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(mesure, '$.h') AS REAL) AS \"HR mesurée\",\n  CAST(json_extract(prevision, '$.rh_max_2h') AS REAL) AS \"HR max 2h prévue\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "queryType": "time series",
+          "rawQueryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(mesure, '$.h') AS REAL) AS \"HR mesurée\",\n  CAST(json_extract(prevision, '$.rh_max_2h') AS REAL) AS \"HR max 2h prévue\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "refId": "A",
+          "timeColumns": ["time"]
+        }
+      ],
+      "title": "Humidité mesurée et HR max 2h prévue",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisLabel": "heures",
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "lineInterpolation": "smooth",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "showPoints": "auto",
+            "spanNulls": false,
+            "thresholdsStyle": { "mode": "line" }
+          },
+          "decimals": 2,
+          "max": 14,
+          "min": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 8 },
+              { "color": "red", "value": 12 }
+            ]
+          },
+          "unit": "h"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 8, "x": 16, "y": 4 },
+      "id": 12,
+      "options": {
+        "legend": { "calcs": ["lastNotNull", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(prevision, '$.h90_24h') AS REAL) AS \"h90_24h\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "queryType": "time series",
+          "rawQueryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(prevision, '$.h90_24h') AS REAL) AS \"h90_24h\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "refId": "A",
+          "timeColumns": ["time"]
+        }
+      ],
+      "title": "Risque maladie (h90_24h)",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": { "type": "auto" },
+            "inspect": false
+          }
+        },
+        "overrides": [
+          {
+            "matcher": { "id": "byName", "options": "État" },
+            "properties": [
+              {
+                "id": "mappings",
+                "value": [
+                  {
+                    "options": {
+                      "ATTENTE": { "color": "blue", "index": 2 },
+                      "MAUVAIS": { "color": "red", "index": 1 },
+                      "MOYEN": { "color": "orange", "index": 0 }
+                    },
+                    "type": "value"
+                  }
+                ]
+              },
+              {
+                "id": "custom.cellOptions",
+                "value": { "mode": "basic", "type": "color-background" }
+              },
+              {
+                "id": "custom.width",
+                "value": 95
+              }
+            ]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Heure" },
+            "properties": [{ "id": "custom.width", "value": 170 }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "T max prévue (°C)" },
+            "properties": [{ "id": "custom.width", "value": 140 }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "HR max prévue (%)" },
+            "properties": [{ "id": "custom.width", "value": 145 }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Alerte chaleur" },
+            "properties": [{ "id": "custom.width", "value": 115 }]
+          },
+          {
+            "matcher": { "id": "byName", "options": "Alerte humidité" },
+            "properties": [{ "id": "custom.width", "value": 125 }]
+          }
+        ]
+      },
+      "gridPos": { "h": 8, "w": 15, "x": 0, "y": 12 },
+      "id": 13,
+      "options": {
+        "cellHeight": "sm",
+        "footer": { "countRows": false, "fields": "", "reducer": ["sum"], "show": false },
+        "showHeader": true
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS \"Heure\",\n  json_extract(prevision, '$.etat') AS \"État\",\n  ROUND(CAST(json_extract(prevision, '$.t_max_2h') AS REAL), 1) AS \"T max prévue (°C)\",\n  ROUND(CAST(json_extract(prevision, '$.rh_max_2h') AS REAL), 1) AS \"HR max prévue (%)\",\n  CAST(json_extract(prevision, '$.alerte_chaleur') AS INTEGER) AS \"Alerte chaleur\",\n  CAST(json_extract(prevision, '$.alerte_humidite') AS INTEGER) AS \"Alerte humidité\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND json_extract(prevision, '$.etat') != 'BON'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 50",
+          "queryType": "table",
+          "rawQueryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS \"Heure\",\n  json_extract(prevision, '$.etat') AS \"État\",\n  ROUND(CAST(json_extract(prevision, '$.t_max_2h') AS REAL), 1) AS \"T max prévue (°C)\",\n  ROUND(CAST(json_extract(prevision, '$.rh_max_2h') AS REAL), 1) AS \"HR max prévue (%)\",\n  CAST(json_extract(prevision, '$.alerte_chaleur') AS INTEGER) AS \"Alerte chaleur\",\n  CAST(json_extract(prevision, '$.alerte_humidite') AS INTEGER) AS \"Alerte humidité\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND json_extract(prevision, '$.etat') != 'BON'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu DESC\nLIMIT 50",
+          "refId": "A",
+          "timeColumns": ["Heure"]
+        }
+      ],
+      "title": "Alertes (état ≠ BON)",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "frser-sqlite-datasource",
+        "uid": "cloud-sqlite"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": { "mode": "palette-classic" },
+          "custom": {
+            "axisBorderShow": false,
+            "axisCenteredZero": false,
+            "axisLabel": "ms",
+            "drawStyle": "line",
+            "fillOpacity": 15,
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "pointSize": 4,
+            "showPoints": "auto",
+            "spanNulls": false
+          },
+          "decimals": 2,
+          "min": 0,
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": { "h": 8, "w": 9, "x": 15, "y": 12 },
+      "id": 14,
+      "options": {
+        "legend": { "calcs": ["mean", "max"], "displayMode": "list", "placement": "bottom", "showLegend": true },
+        "tooltip": { "mode": "single", "sort": "none" }
+      },
+      "targets": [
+        {
+          "datasource": { "type": "frser-sqlite-datasource", "uid": "cloud-sqlite" },
+          "queryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(prevision, '$.lat_fog_ms') AS REAL) AS \"lat_fog_ms\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "queryType": "time series",
+          "rawQueryText": "SELECT\n  strftime('%Y-%m-%dT%H:%M:%SZ', recu, 'unixepoch') AS time,\n  CAST(json_extract(prevision, '$.lat_fog_ms') AS REAL) AS \"lat_fog_ms\"\nFROM mesures\nWHERE serre = 'serre1'\n  AND recu BETWEEN $__from / 1000.0 AND $__to / 1000.0\nORDER BY recu ASC",
+          "refId": "A",
+          "timeColumns": ["time"]
+        }
+      ],
+      "title": "Latence de calcul du Fog (lat_fog_ms)",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "tags": ["greenhouse", "serre1", "iot"],
+  "templating": { "list": [] },
+  "time": { "from": "now-1h", "to": "now" },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "Serre 1 – Greenhouse AI Health Advisor",
+  "uid": "serre1-greenhouse",
+  "version": 1,
+  "weekStart": ""
+}

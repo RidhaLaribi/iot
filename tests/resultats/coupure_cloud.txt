@@ -1,0 +1,378 @@
+=== Test de coupure du Cloud (grille 3c) ===
+Lignes en base avant coupure : 70
+Noeud emule pendant la coupure (Cloud arrete) :
+{
+ "envoyes": 200,
+ "recus": 200,
+ "perdus": 0,
+ "latence_ms": {
+  "moy": 86.3530349987559,
+  "ecart_type": 8.512717366324493,
+  "p95": 91.4405349874869,
+  "max": 96.92610002821311,
+  "n": 200
+ }
+}
+
+Lignes en base 30 s apres redemarrage du Cloud : 270
+Delta : +200 lignes
+
+=== Journaux Docker (docker compose logs inference cloud) ===
+inference-1  | 2026-12-19 01:52:18,705 abonné à m2i2a/equipe24/edge/+/mesures
+inference-1  | 2026-12-19 01:52:18,764 modèle mis à jour : cloud-2026-12-18
+inference-1  | 2026-12-19 01:52:45,656 historique pré-rempli : 288 lectures rejouées
+cloud-1      | INFO:     Started server process [1]
+cloud-1      | INFO:     Waiting for application startup.
+cloud-1      | INFO:     Application startup complete.
+cloud-1      | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+cloud-1      | INFO:     172.19.0.4:33832 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:33846 - "GET /api/modele/latest/tmax HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:33856 - "GET /api/modele/latest/rhmax HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:58106 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:37850 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:38332 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41760 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:33788 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:34222 - "GET /api/mesures?limit=3 HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:53708 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:51420 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:40700 - "GET /api/mesures?limit=2 HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41258 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56578 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:49994 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:50006 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60056 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59236 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55094 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46882 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:58368 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:50584 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56646 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:53346 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:33522 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:50542 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:51106 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:47572 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:32794 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:48664 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:48548 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:39110 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | WARNING:  Invalid HTTP request received.
+cloud-1      | INFO:     172.19.0.4:58898 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:44410 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55034 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41778 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:34424 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:47546 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:52224 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:48226 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:58954 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:36746 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:42698 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:49768 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:49512 - "GET /api/mesures?limit=5 HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:49512 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+cloud-1      | INFO:     172.19.0.4:55800 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60052 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60002 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:50738 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:54588 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:39422 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:47760 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:34214 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46288 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:52900 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:36668 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:45452 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:44744 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:43406 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55582 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:37728 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:33836 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:45788 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59776 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:45254 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:42336 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:44172 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:40586 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56844 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:50696 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:38346 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46698 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:37958 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:38550 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:58646 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56092 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41138 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:33800 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:42106 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | WARNING:  Invalid HTTP request received.
+cloud-1      | INFO:     172.19.0.4:36158 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | WARNING:  Invalid HTTP request received.
+cloud-1      | INFO:     172.19.0.1:38496 - "GET / HTTP/1.1" 404 Not Found
+cloud-1      | INFO:     172.19.0.4:52824 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:58970 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:58982 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:58998 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59000 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59012 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59026 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59038 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46752 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46754 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46762 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46778 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:46784 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:47888 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56556 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56572 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56586 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | WARNING:  Invalid HTTP request received.
+cloud-1      | INFO:     172.19.0.4:56598 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56602 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | WARNING:  Invalid HTTP request received.
+cloud-1      | INFO:     172.19.0.4:56616 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56630 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56634 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56642 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59922 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59934 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59946 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59954 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:53824 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:49616 - "GET /api/mesures?limit=5 HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:49616 - "GET /api/mesures?limit=5 HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41290 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41302 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41308 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41318 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41322 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:41326 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:51224 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60108 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60112 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60118 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60130 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:60138 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:39860 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:39874 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:39886 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:39896 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59584 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59596 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59610 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:59626 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:47318 - "GET /api/modele/latest HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:47334 - "GET /api/modele/latest/tmax HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:47350 - "GET /api/modele/latest/rhmax HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:46418 - "GET /api/mesures?limit=100000 HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:50078 - "GET /api/mesures?limit=100000 HTTP/1.1" 200 OK
+cloud-1      | INFO:     Shutting down
+cloud-1      | INFO:     Waiting for application shutdown.
+cloud-1      | INFO:     Application shutdown complete.
+cloud-1      | INFO:     Finished server process [1]
+cloud-1      | INFO:     Started server process [1]
+cloud-1      | INFO:     Waiting for application startup.
+cloud-1      | INFO:     Application startup complete.
+cloud-1      | INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+cloud-1      | INFO:     172.19.0.4:55666 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55678 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55694 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55708 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55722 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55730 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55734 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55748 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55762 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55772 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55786 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55796 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55802 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55816 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55832 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55838 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55846 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55850 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55858 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55868 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55880 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55892 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55904 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55920 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55924 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55928 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55938 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55944 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55948 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55960 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55976 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55988 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:55994 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56002 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56014 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56028 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56044 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56052 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56058 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56070 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56078 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56080 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56096 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56098 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56104 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56118 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56132 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56142 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56148 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56162 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56178 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56188 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56200 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56214 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56218 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56230 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56244 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56246 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56254 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56268 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56274 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56288 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56292 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56302 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56312 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56322 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56326 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56330 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56338 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56352 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56362 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56378 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56390 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56396 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56412 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56420 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56428 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56430 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56444 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56446 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56458 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56460 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56466 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56470 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56480 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56496 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56500 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56508 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56522 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56538 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56548 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56550 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56564 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56572 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56582 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56592 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56608 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56614 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56618 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56624 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56630 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56642 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56654 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56662 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56678 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56680 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56686 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56690 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56706 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56718 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56732 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56736 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56748 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56752 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56762 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56774 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56786 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56800 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56804 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56808 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56816 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56826 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56836 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56850 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56854 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56860 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56874 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56880 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56884 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56888 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56900 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56914 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56926 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56934 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56948 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56956 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56958 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56960 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56964 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56978 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56990 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56994 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:56998 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57014 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57020 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57028 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57042 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57044 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57054 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57070 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57086 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57090 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57106 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57112 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57120 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57124 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57128 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57144 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57156 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57166 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57172 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57188 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57190 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57192 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57198 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57210 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57224 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57230 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57232 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57246 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57262 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57276 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57292 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57294 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57304 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57320 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57322 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57338 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57340 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57352 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57358 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57362 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57364 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57366 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57370 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57380 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57382 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57396 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57404 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57420 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57428 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57438 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57440 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57444 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57454 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57458 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57462 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57472 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57474 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.4:57484 - "POST /api/mesures HTTP/1.1" 200 OK
+cloud-1      | INFO:     172.19.0.1:41822 - "GET /api/mesures?limit=100000 HTTP/1.1" 200 OK

@@ -1,0 +1,10 @@
+# Contrôle d'accès : chaque compte n'écrit que dans sa partie des topics de l'équipe 24.
+# Nœud Edge : publie ses mesures, lit les prévisions qui lui sont destinées.
+user edge24
+topic write m2i2a/equipe24/edge/+/mesures
+topic read  m2i2a/equipe24/fog/+/prevision
+
+# Service d'inférence du Fog : lit les mesures, publie les prévisions.
+user fog24
+topic read  m2i2a/equipe24/edge/+/mesures
+topic write m2i2a/equipe24/fog/+/prevision

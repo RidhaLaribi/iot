@@ -1,0 +1,44 @@
+{
+ "n_lignes": 281428,
+ "n_test": 46939,
+ "modeles": {
+  "persistance": {
+   "mae_T": 1.0789450137412389,
+   "mae_RH": 3.4320991073520952,
+   "rappel": 0.5423613935204012,
+   "precision": 0.9760917296901683,
+   "detection_anticipee": 0.0,
+   "n_evenements": 7377
+  },
+  "regression_lineaire": {
+   "mae_T": 0.7227569432352219,
+   "mae_RH": 2.326967423456763,
+   "rappel": 0.7999186661244408,
+   "precision": 0.8660111535074846,
+   "detection_anticipee": 0.5986374407582938,
+   "n_evenements": 7377
+  },
+  "lightgbm": {
+   "mae_T": 0.6226977207236064,
+   "mae_RH": 2.0867342359383785,
+   "rappel": 0.8306899823776603,
+   "precision": 0.8623698283141008,
+   "detection_anticipee": 0.6318127962085308,
+   "n_evenements": 7377
+  }
+ },
+ "version_publiee": "cloud-2026-12-18",
+ "parametres_lightgbm": {
+  "objective": "regression_l1",
+  "num_leaves": 15,
+  "learning_rate": 0.05,
+  "n_estimators": 150,
+  "min_child_samples": 100,
+  "subsample": 0.8,
+  "subsample_freq": 1,
+  "colsample_bytree": 0.9,
+  "random_state": 0,
+  "verbose": -1,
+  "n_jobs": 2
+ }
+}

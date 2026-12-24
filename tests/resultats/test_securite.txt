@@ -1,0 +1,14 @@
+OK    | Connexion anonyme                                                   | attendu : refusée  | observé : refusée  | Not authorized
+OK    | Mot de passe incorrect (edge24)                                     | attendu : refusée  | observé : refusée  | Not authorized
+OK    | Utilisateur inconnu                                                 | attendu : refusée  | observé : refusée  | Not authorized
+OK    | edge24, bon mot de passe                                            | attendu : acceptée | observé : acceptée | Success
+OK    | fog24, bon mot de passe                                             | attendu : acceptée | observé : acceptée | Success
+OK    | edge24 publie une mesure (reçue par fog24)                          | attendu : autorisé | observé : autorisé | PUBACK=Success
+OK    | fog24 publie une prévision (reçue par edge24)                       | attendu : autorisé | observé : autorisé | PUBACK=Success
+OK    | edge24 publie une fausse prévision                                  | attendu : bloqué   | observé : bloqué   | PUBACK=Not authorized
+OK    | fog24 publie une fausse mesure                                      | attendu : bloqué   | observé : bloqué   | PUBACK=Not authorized
+OK    | edge24 écrit chez une autre équipe                                  | attendu : bloqué   | observé : bloqué   | PUBACK=Not authorized
+OK    | edge24 tente de lire les mesures (espionnage)                       | attendu : bloqué   | observé : bloqué   | message non remis à l'abonné
+OK    | edge24 s'abonne à tous les topics de l'équipe (lecture des mesures) | attendu : bloqué   | observé : bloqué   | message du test non remis
+
+12/12 tests conformes
